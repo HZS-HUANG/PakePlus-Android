@@ -4,25 +4,46 @@
   "entryFile": "index.html",
   "sourceFiles": {
     "all": [
-      "index.html"
+      "icons/icon-180.png",
+      "icons/icon-192.png",
+      "icons/icon-512.png",
+      "index.html",
+      "manifest.webmanifest",
+      "README.md",
+      "showcase.html",
+      "sw.js"
     ],
     "html": [
-      "index.html"
+      "index.html",
+      "showcase.html"
     ],
     "css": [],
-    "scriptsAndComponents": [],
-    "assets": []
+    "scriptsAndComponents": [
+      "sw.js"
+    ],
+    "assets": [
+      "icons/icon-180.png",
+      "icons/icon-192.png",
+      "icons/icon-512.png",
+      "manifest.webmanifest",
+      "README.md"
+    ]
   },
   "screens": [
     {
       "file": "index.html",
+      "role": "launcher-overview",
+      "implementationNote": "Use this as the navigation/overview entry only; implement each linked screen file as its own route/surface."
+    },
+    {
+      "file": "showcase.html",
       "role": "screen",
       "implementationNote": "Preserve visual hierarchy, responsive behavior, and interactive states from this screen."
     }
   ],
   "screenFilePolicy": {
     "mode": "screen-file-first",
-    "entryFileRole": "primary-screen",
+    "entryFileRole": "launcher-overview",
     "rules": [
       "Each distinct user-facing screen or surface must be delivered and implemented as its own file/route.",
       "If a landing page is present or requested, keep it in landing.html and do not merge it into the product app screen.",
@@ -70,7 +91,7 @@
   },
   "interactions": {
     "source": [
-      "index.html"
+      "sw.js"
     ],
     "requiredStates": [
       "default",
